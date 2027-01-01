@@ -3,6 +3,7 @@
 
   const body = document.body;
   const header = document.querySelector(".site-header");
+  const siteTop = document.querySelector(".site-top");
   const nav = document.getElementById("site-nav");
   const navToggle = document.querySelector(".site-nav-toggle");
   const navToggleIcon = navToggle ? navToggle.querySelector("i") : null;
@@ -10,7 +11,10 @@
   const backToTop = document.querySelector(".back-to-top");
   const stickyRegisterBtn = document.querySelector(".sticky-register-btn");
 
-  const getHeaderOffset = () => (header ? header.offsetHeight : 0);
+  const getHeaderOffset = () => {
+    const stickyHeader = siteTop?.offsetHeight ? siteTop : header;
+    return stickyHeader?.getBoundingClientRect().bottom ?? 0;
+  };
 
   const setMenuState = (open) => {
     if (!navToggle || !navToggleIcon) return;
@@ -27,7 +31,7 @@
     const target = document.querySelector(hash);
     if (!target) return;
     const y = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset() + 1;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, y), left: 0, behavior: "smooth" });
   };
 
   const setActiveNavLink = () => {
