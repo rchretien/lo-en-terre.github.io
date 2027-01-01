@@ -322,6 +322,15 @@
       background: linear-gradient(180deg, #fffaf2, #fff2df 58%, #f3dec3 100%);
     }
 
+    .stage-option--repousse {
+      grid-column: 1 / -1;
+      background: var(--brand-soft);
+    }
+
+    .stage-option--repousse .stage-option-title {
+      min-height: 0;
+    }
+
     .stage-option-meta {
       display: flex;
       flex-wrap: wrap;
@@ -547,7 +556,7 @@
       <div class="container">
         <div class="section-title">
           <h2>Choisissez votre atelier</h2>
-          <p>Les ateliers et les stages ont chacun leur mode de réservation. Les stages se réservent eux aussi via un calendrier dédié.</p>
+          <p>Choisissez une activité pour connaître ses modalités de réservation.</p>
         </div>
 
         <div class="row g-4">
@@ -580,27 +589,10 @@
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="category-card category-card--message" href="#reservation-form" data-atelier="Atelier enfant">
-              <span class="category-tag"><i class="bi bi-chat-left-text"></i>Message</span>
-              <h3 class="category-title">Atelier enfant</h3>
-              <p class="category-desc">Une session adaptée aux plus jeunes et aux familles.</p>
-              <span class="category-cta">Envoyer un message <i class="bi bi-arrow-right"></i></span>
-            </a>
-          </div>
-          <div class="col-md-6 col-lg-4">
             <a class="category-card category-card--message" href="#reservation-form" data-atelier="Cours privé">
               <span class="category-tag"><i class="bi bi-chat-left-text"></i>Message</span>
               <h3 class="category-title">Cours privé</h3>
               <p class="category-desc">Un accompagnement personnalisé sur mesure.</p>
-              <span class="category-cta">Envoyer un message <i class="bi bi-arrow-right"></i></span>
-            </a>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <a class="category-card category-card--message" href="#reservation-form"
-              data-atelier="Atelier parents-enfants">
-              <span class="category-tag"><i class="bi bi-chat-left-text"></i>Message</span>
-              <h3 class="category-title">Ateliers parents-enfants</h3>
-              <p class="category-desc">Un moment partagé pour créer ensemble, à hauteur des petits comme des grands.</p>
               <span class="category-cta">Envoyer un message <i class="bi bi-arrow-right"></i></span>
             </a>
           </div>
@@ -611,12 +603,23 @@
                   <span class="stage-family-kicker"><i class="bi bi-layers"></i>Stages</span>
                   <h3 class="stage-family-title">Choisissez le bon format de stage</h3>
                   <p class="stage-family-desc">
-                    Il existe trois stages distincts. Chacun mène vers sa page dédiée pour retrouver le bon déroulé.
+                    Retrouvez le programme et les modalités d’inscription de chaque stage.
                   </p>
                 </div>
               </div>
 
               <div class="stage-options">
+                <a class="stage-option stage-option--repousse" href="../stages/repousse/">
+                  <div class="stage-option-meta">
+                    <span class="stage-option-badge">Événement unique · 5 et 6 juin 2027</span>
+                  </div>
+                  <h4 class="stage-option-title">La technique du repoussé avec Thierry Luang Rath</h4>
+                  <p class="stage-option-desc">
+                    Deux jours pour travailler quatre décors en relief. Places limitées, inscription auprès de Laurence.
+                  </p>
+                  <span class="stage-option-cta">Découvrir le stage <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+
                 <a class="stage-option stage-option--sphere" href="../stages/sphere/">
                   <div class="stage-option-meta">
                     <span class="stage-option-badge">3 séances</span>
@@ -668,7 +671,7 @@
             <div class="step-card">
               <div class="step-icon"><i class="bi bi-calendar-event"></i></div>
               <h3>1. Sélectionnez votre atelier</h3>
-              <p>Choisissez le type d'atelier et la date qui vous convient.</p>
+              <p>Choisissez votre activité, puis une date si plusieurs créneaux sont proposés.</p>
             </div>
           </div>
           <div class="col-md-4">
@@ -765,8 +768,6 @@
                     <option>Atelier d'initiation</option>
                     <option>Atelier bimensuel</option>
                     <option>Atelier hebdomadaire</option>
-                    <option>Atelier enfant</option>
-                    <option>Atelier parents-enfants</option>
                     <option>Cours privé</option>
                   </select>
                 </div>

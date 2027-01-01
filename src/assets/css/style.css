@@ -113,9 +113,13 @@ section {
   max-width: 900px;
 }
 
+.site-top {
+  display: contents;
+}
+
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--site-top-offset, 0px);
   z-index: 1000;
   background: rgba(255, 250, 244, 0.92);
   border-bottom: 1px solid rgba(176, 126, 78, 0.3);
@@ -128,6 +132,59 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.stage-announcement {
+  --stage-gold: #ffda8b;
+  --stage-terracotta: #a53d24;
+  padding: 14px 0;
+  background: linear-gradient(110deg, var(--stage-terracotta), var(--brand-deep));
+  border-bottom: 3px solid var(--stage-gold);
+}
+
+.stage-announcement-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.stage-announcement-title,
+.stage-announcement-meta {
+  color: var(--surface);
+}
+
+.stage-announcement-kicker {
+  color: var(--stage-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stage-announcement-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stage-announcement-button {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  color: var(--ink);
+  background: var(--stage-gold);
+}
+
+.stage-announcement-button:hover,
+.stage-announcement-button:focus-visible {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.stage-announcement-button:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 3px;
 }
 
 .site-brand {
@@ -1009,6 +1066,49 @@ details[open]>summary::after {
     height: 48px;
     padding: 0;
     justify-content: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .site-top {
+    display: block;
+    position: sticky;
+    top: var(--site-top-offset, 0px);
+    left: 0;
+    z-index: 1000;
+  }
+
+  .site-top .site-header {
+    position: relative;
+    top: auto;
+  }
+
+  .site-top .site-nav {
+    max-height: calc(100dvh - var(--header-height) - var(--site-top-offset, 0px) - 16px);
+    overflow-y: auto;
+  }
+
+  .stage-announcement {
+    padding: 8px 0;
+  }
+
+  .stage-announcement-kicker {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  .stage-announcement-title {
+    font-size: 1.125rem;
+  }
+
+  .stage-announcement-meta {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .stage-announcement-button {
+    padding: 11px 12px;
+    font-size: 0.875rem;
   }
 }
 
