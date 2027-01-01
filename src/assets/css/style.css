@@ -135,12 +135,11 @@ section {
 }
 
 .stage-announcement {
-  --stage-yellow: #ffe36d;
-  --stage-orange: #ffb75a;
-  --stage-red: #8d291f;
+  --stage-gold: #ffda8b;
+  --stage-terracotta: #a53d24;
   padding: 14px 0;
-  background: linear-gradient(110deg, var(--stage-yellow) 25%, var(--stage-orange));
-  border-bottom: 3px solid var(--stage-red);
+  background: linear-gradient(110deg, var(--stage-terracotta), var(--brand-deep));
+  border-bottom: 3px solid var(--stage-gold);
 }
 
 .stage-announcement-inner {
@@ -152,26 +151,15 @@ section {
 
 .stage-announcement-title,
 .stage-announcement-meta {
-  color: var(--ink);
+  color: var(--surface);
 }
 
 .stage-announcement-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  color: var(--ink);
+  color: var(--stage-gold);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.stage-announcement-badge {
-  border-radius: 999px;
-  padding: 3px 8px;
-  color: var(--surface);
-  background: var(--stage-red);
 }
 
 .stage-announcement-title {
@@ -184,18 +172,18 @@ section {
 .stage-announcement-button {
   flex-shrink: 0;
   padding: 10px 20px;
-  color: var(--surface);
-  background: var(--stage-red);
+  color: var(--ink);
+  background: var(--stage-gold);
 }
 
 .stage-announcement-button:hover,
 .stage-announcement-button:focus-visible {
-  color: var(--surface);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--surface);
 }
 
 .stage-announcement-button:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--surface);
   outline-offset: 3px;
 }
 
