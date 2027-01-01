@@ -78,10 +78,7 @@
 
     body.dev-warning-active {
       padding-top: var(--dev-banner-height);
-    }
-
-    body.dev-warning-active .site-header {
-      top: var(--dev-banner-height);
+      --site-top-offset: var(--dev-banner-height);
     }
 
     @media (max-width: 991px) {
@@ -138,35 +135,52 @@
     Version de test — ne pas utiliser pour des réservations réelles
     <span>Cette page est uniquement destinée aux essais.</span>
   </div>
-  <header class="site-header" id="site-header">
-    <div class="container site-header-inner">
-      <a href="#hero" class="site-brand scrollto" aria-label="Retour en haut de la page Lo en terre">
-        <img src="src/assets/img/logo.png" alt="Logo de Lo en terre" loading="lazy" />
-        <span>Lo en terre</span>
-      </a>
+  <div class="site-top">
+    <header class="site-header" id="site-header">
+      <div class="container site-header-inner">
+        <a href="#hero" class="site-brand scrollto" aria-label="Retour en haut de la page Lo en terre">
+          <img src="src/assets/img/logo.png" alt="Logo de Lo en terre" loading="lazy" />
+          <span>Lo en terre</span>
+        </a>
 
-      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
-        aria-label="Ouvrir le menu de navigation">
-        <i class="bi bi-list"></i>
-      </button>
+        <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+          aria-label="Ouvrir le menu de navigation">
+          <i class="bi bi-list"></i>
+        </button>
 
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#hero" class="scrollto active">Accueil</a></li>
-          <li><a href="#workshop" class="scrollto">Nos ateliers</a></li>
-          <li><a href="#atelier96" class="scrollto">Atelier 96</a></li>
-          <li><a href="#faq" class="scrollto">FAQ</a></li>
-          <li><a href="#bon-cadeau" class="scrollto">Bon cadeau</a></li>
-          <li><a href="#commande-sur-mesure" class="scrollto">Sur mesure</a></li>
-          <li><a href="#about" class="scrollto">À propos</a></li>
-          <li><a href="#speciality" class="scrollto">Travail de la terre</a></li>
-          <li><a href="#news" class="scrollto">Actualités</a></li>
-          <li><a href="#contact" class="scrollto">Contact</a></li>
-        </ul>
-        <a href="reserver/" class="site-nav-cta">Réserver</a>
-      </nav>
-    </div>
-  </header>
+        <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="#hero" class="scrollto active">Accueil</a></li>
+            <li><a href="#workshop" class="scrollto">Nos ateliers</a></li>
+            <li><a href="#atelier96" class="scrollto">Atelier 96</a></li>
+            <li><a href="#faq" class="scrollto">FAQ</a></li>
+            <li><a href="#bon-cadeau" class="scrollto">Bon cadeau</a></li>
+            <li><a href="#commande-sur-mesure" class="scrollto">Sur mesure</a></li>
+            <li><a href="#about" class="scrollto">À propos</a></li>
+            <li><a href="#speciality" class="scrollto">Travail de la terre</a></li>
+            <li><a href="#news" class="scrollto">Actualités</a></li>
+            <li><a href="#contact" class="scrollto">Contact</a></li>
+          </ul>
+          <a href="reserver/" class="site-nav-cta">Réserver</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="stage-announcement" aria-label="Stage exceptionnel">
+      <div class="container stage-announcement-inner">
+        <div>
+          <p class="stage-announcement-kicker mb-1">Stage exceptionnel · Places limitées</p>
+          <p class="stage-announcement-title mb-1">Stage de repoussé avec Thierry Luang Rath</p>
+          <p class="stage-announcement-meta mb-0">
+            5 et 6 juin 2027 · 350&nbsp;€<span class="d-md-none"> / pers.</span><span class="d-none d-md-inline"> par personne, cuisson des dégourdis comprise</span>
+          </p>
+        </div>
+        <a class="btn stage-announcement-button rounded-pill fw-bold" href="stages/repousse/" aria-label="Découvrir le stage">
+          Découvrir<span class="d-none d-md-inline"> le stage</span>
+        </a>
+      </div>
+    </section>
+  </div>
 
   <section id="hero" class="hero">
     <div class="hero-container" data-aos="fade-in">
@@ -245,10 +259,13 @@
                 <summary class="title"><span class="icon"><i class="bi bi-palette"></i></span>Stages</summary>
                 <p class="description">
                   Des stages ponctuels pour s'initier, progresser et prendre le temps de créer,
-                  avec un accompagnement pas à pas dans une ambiance conviviale. Deux types de
-                  stage sont proposés :
+                  avec un accompagnement pas à pas dans une ambiance conviviale.
                 </p>
                 <ul class="description">
+                  <li>
+                    <a href="stages/repousse/"><strong>Stage exceptionnel : la technique du repoussé avec Thierry Luang Rath</strong></a>
+                    — 5 et 6 juin 2027.
+                  </li>
                   <li>
                     Stage découverte :
                     <ul class="sublist">
@@ -282,11 +299,6 @@
                   petit groupe et à votre rythme.
                 </p>
                 <ul class="description">
-                  <li><strong>Ateliers enfants :</strong> 30€ pour 2h30, 3 enfants minimum (cuisson non comprise, mais
-                    un
-                    forfait est proposé).</li>
-                  <li><strong>Ateliers parents-enfants :</strong> 30€ pour 2h30, 3 personnes minimum (hors cuisson).
-                  </li>
                   <li><strong>Groupes privés :</strong> 150€ (hors cuisson) pour 4 personnes ou 220€ (hors cuisson) pour
                     6
                     personnes afin de privatiser l'atelier pour 3 heures.</li>
@@ -548,7 +560,7 @@
           </p>
         </div>
 
-        <div class="row g-4 mb-4">
+        <div class="row g-4 justify-content-center">
           <div class="col-lg-4 col-md-6" data-aos="fade-up">
             <div class="icon-box h-100">
               <details>
@@ -584,9 +596,6 @@
               </details>
             </div>
           </div>
-        </div>
-
-        <div class="row g-4 mb-4">
           <div class="col-lg-4 col-md-6" data-aos="fade-up">
             <div class="icon-box h-100">
               <details>
@@ -599,32 +608,17 @@
               </details>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up">
-            <div class="icon-box h-100">
-              <details>
-                <summary class="title"><strong>👶 Les enfants peuvent-ils participer ?</strong></summary>
-                <p class="description">
-                  → Bien sûr ! Des ateliers spécifiques sont organisés sur demande
-                  pour les enfants à partir de 8 ans.
-                </p>
-              </details>
-            </div>
-          </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="icon-box h-100">
               <details>
                 <summary class="title"><strong>🎨 Quels types d'ateliers proposez-vous ?</strong></summary>
                 <p class="description">
                   Nous proposons des ateliers d'initiation, des séances hebdomadaires ou bimensuelles
-                  pour progresser, des stages ponctuels, ainsi que des ateliers parents-enfants.
-                  Il y en a pour tous les âges et tous les niveaux !
+                  pour progresser et des stages ponctuels.
                 </p>
               </details>
             </div>
           </div>
-        </div>
-
-        <div class="row g-4 mb-4">
           <div class="col-lg-4 col-md-6" data-aos="fade-up">
             <div class="icon-box h-100">
               <details>
@@ -661,9 +655,6 @@
               </details>
             </div>
           </div>
-        </div>
-
-        <div class="row g-4">
           <div class="col-lg-4 col-md-6" data-aos="fade-up">
             <div class="icon-box h-100">
               <details>
@@ -741,9 +732,7 @@
               duo/trio,
               100 € stage sphère, ensemble apéritif ou petit déjeuner; 115 € pour 4 séances de céramique à raison d'une
               fois par semaine, 70 € pour 2 séances à raison d'une fois tous les 15 jours. Montant libre pour acheter
-              une
-              pièce ou commander sur mesure. 120 € pour un atelier de 2h30 parents-enfants (4 personnes maximum), 120 €
-              pour un atelier de 2h30 enfants (4 personnes maximum).
+              une pièce ou commander sur mesure.
             </p>
             <p class="description mb-0">
               <a href="bon-cadeau/" class="btn btn-sm btn-warning">Commander un bon cadeau</a>
@@ -941,6 +930,7 @@
                       <p>Stage de porcelaine papier, Murielle Hansotte, Terres &amp; Papiers, Vierset-Barse-Modave, Mars.</p>
                       <p>Formation bougie, Carlitou, IFAPM, Liège, Avril.</p>
                       <p>Initiation Moulage Voyage, Maison Dejardin, Liège, Mai.</p>
+                      <p>Stage de porcelaine, Marie Beaudry, Bleu Cobalt, Marchin, Juin.</p>
                     </div>
                   </div>
                 </div>
@@ -1416,6 +1406,11 @@
       if (!banner) return;
       banner.hidden = false;
       document.body.classList.add("dev-warning-active");
+      const updateBannerHeight = () => {
+        document.body.style.setProperty("--dev-banner-height", `${banner.getBoundingClientRect().height}px`);
+      };
+      updateBannerHeight();
+      new ResizeObserver(updateBannerHeight).observe(banner);
     })();
   </script>
   <script src="src/assets/js/main.js"></script>
